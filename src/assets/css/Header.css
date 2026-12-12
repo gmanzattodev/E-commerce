@@ -1,0 +1,109 @@
+.header-bar {
+    margin: 1rem 2rem;
+    height: calc(100dvh - 2rem);
+    width: 4.5rem;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    color: #fff;
+    overflow: hidden;
+    border: 1px solid #ffffff35;
+    border-radius: 24px;
+    background: linear-gradient(
+        135deg,
+        #ffffff12,
+        #ffffff04,
+        #ffffff09
+    );
+    backdrop-filter: blur(20px) saturate(150%);
+    box-shadow:
+        inset 2px 2px 3px #ffffff50,
+        inset -2px -2px 3px #ffffff30,
+        inset 6px 6px 20px #ffffff09,
+        inset -6px -6px 20px #ffffff10,
+        0 10px 30px #00000025;
+    transition: width 0.5s cubic-bezier(.4, 0, .2, 1);
+}
+
+.header-bar.ativo {
+    width: 18rem;
+}
+
+.header-bar > i {
+    padding: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.navbar {
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+}
+
+.navbar > .icon-text,
+.categoria-titulo,
+.conta-titulo,
+.outros-titulo,
+.categorias-itens,
+.conta-itens,
+.outros-itens {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    border-radius: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.navbar i {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.navbar p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.header-bar.ativo .navbar p {
+    opacity: 1;
+    transition-delay: 0.2s;
+}
+
+.icon-text:hover,
+.categoria-titulo:hover,
+.conta-titulo:hover,
+.outros-titulo:hover,
+.categorias-itens:hover,
+.conta-itens:hover,
+.outros-itens:hover {
+    background: #ffffff15;
+    box-shadow: inset 0 0 10px #ffffff10;
+}
+
+
+/* Esconde os submenus quando a sidebar estiver fechada */
+.header-bar:not(.ativo) :is(
+    .categorias-itens,
+    .conta-itens,
+    .outros-itens
+) {
+    display: none;
+}
+
+.conta-outros{
+    position: absolute;
+    bottom: 20px;
+}
+.conta-outros.none{
+    display: none;
+}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Categorias } from "../data/header";
 import { MinhaConta } from "../data/header";
 import { Outros } from "../data/header";

@@ -4,9 +4,10 @@ import { MinhaConta } from "../data/header";
 import { Outros } from "../data/header";
 import "../assets/css/Header.css";
 import useAnimacaoMenu from "../hooks/useAnimacaoMenu";
+import EfeitoMouse from "../assets/components/EfeitoMouse";
 
-export default function Header() {
-  const [click, setClick] = useState(false);
+export default function Header({ click, setClick }) {
+  
   const [categorias, setCategorias] = useState(false);
   const [mouseMove, setMouseMove] = useState(null);
   const [minhaConta, setMinhaConta] = useState(false);
@@ -52,11 +53,12 @@ export default function Header() {
   return (
     <>
       <header className={click ? "header-bar ativo" : "header-bar"}>
+        
         <i
           className={click ? "ri-layout-left-fill" : "ri-layout-left-line"}
           onClick={() => setClick((anterior) => !anterior)}
         ></i>
-
+        <EfeitoMouse />
         <nav className="navbar">
           {principal.map((item, indice) => (
             <div

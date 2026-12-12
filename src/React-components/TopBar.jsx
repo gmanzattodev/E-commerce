@@ -1,12 +1,14 @@
 import { useState } from "react"
 import "../assets/css/Topbar.css";
+import EfeitoMouse from "../assets/components/EfeitoMouse";
 
-export default function TopBar({ setSearch, search }) {
+export default function TopBar({ setSearch, search, click }) {
     const [mouseMove, setMouseMove] = useState(false)
 
     return (
         <>
-            <aside className="Topbar">
+            <aside className={click ? "Topbar ativo" : "Topbar"}>
+                <EfeitoMouse />
                 <div className="icon-not">
                     <div className="carrinho ativo">
                         <i className="ri-shopping-cart-2-line"></i>

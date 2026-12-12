@@ -7,3 +7,19 @@ body{
 main{
     display: flex;
 }
+.block {
+  width: 200px;
+  height: 200px;
+  background-color: #ffffff1c;
+  box-shadow: 0 0 10px 10px #ffffff1c;
+
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: -1;
+}

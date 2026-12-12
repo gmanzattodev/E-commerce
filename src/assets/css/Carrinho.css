@@ -1,0 +1,66 @@
+.cardCarrinho {
+  background: linear-gradient(135deg, #ffffff12, #ffffff04, #ffffff09);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid #ffffff35;
+  border-radius: 24px;
+  box-shadow:
+    inset 2px 2px 3px #ffffff50,
+    inset -2px -2px 3px #ffffff30,
+    inset 6px 6px 20px #ffffff09,
+    inset -6px -6px 20px #ffffff10,
+    0 10px 30px #00000025;
+  padding: 15px;
+  width: 17rem;
+  height: 50%;
+  overflow: hidden;
+}
+
+.top-carrinho{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.titulo, .produtos{
+    display: flex;
+    gap: 5px;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    align-items: center;
+    font-size: 14px;
+}
+.card-produtos{
+    height: 60%;
+}
+.card-produtos .card{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.card-produtos .card > i{
+    color: #ff0000;
+    cursor: pointer;
+}
+.info-card .add{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #fff;
+}
+.info-card .add button{
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background-color: transparent;
+    border-radius: 50%;
+    border: 1px solid #ffffff;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.5s;
+}
+.info-card .add button:hover{
+    background-color: #fff;
+    color:#000;
+}

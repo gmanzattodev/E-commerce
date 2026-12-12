@@ -1,5 +1,5 @@
 .Topbar{
-    width: calc(100dvw - 10rem);
+    width: calc(100dvw - 12rem);
     display: flex;
     height: 3.2rem;
     align-items: center;
@@ -13,6 +13,11 @@
       inset 6px 6px 20px #ffffff09,
       inset -6px -6px 20px #ffffff10,
       0 10px 30px #00000025;
+    transition: 0.5s ease;
+    overflow: hidden;
+}
+.Topbar.ativo{
+    width: calc(100dvw - 24rem);
 }
 .icon-not{
     display: flex;
@@ -55,4 +60,39 @@
     border: none;
     background-color: #ffffff50;
     width: 1px;
+}
+.input-box {
+    width: calc(100% - 15rem);
+    background: linear-gradient(35deg, rgba(0, 0, 29, 0.197), rgba(0, 0, 97, 0.223));
+    backdrop-filter: blur(10px);
+    margin-right: 10px;
+    height: calc(100% - 20px);
+    border-radius: 15px;
+    border: 1px solid #ffffff18;
+    
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+}
+.input-box i{
+    color: #fff;
+    font-size: 18px;
+    margin-right: 10px;
+}
+.input-box input{
+    outline: none;
+    border: none;
+    background-color: transparent;
+    width: 100%;
+    border-radius: 15px;
+    color: #fff;
+    height: 100%;
+    padding-left: 10px;
+}
+
+@media screen and (max-width: 760px) {
+    .Topbar{
+        width: calc(100dvw - 1rem);
+    }
+    
 }

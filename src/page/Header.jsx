@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Categorias } from "../data/header";
 import { MinhaConta } from "../data/header";
 import { Outros } from "../data/header";
@@ -14,10 +14,17 @@ export default function Header() {
   const categoriaRef = useRef(null);
   const minhaContaRef = useRef(null);
   const outrosRef = useRef(null);
+  const [quantidade, setQuantidade] = useState(8);
 
   useAnimacaoMenu(categorias, categoriaRef, ".categorias-itens", "start");
   useAnimacaoMenu(minhaConta, minhaContaRef, ".conta-itens", "end");
   useAnimacaoMenu(outros, outrosRef, ".outros-itens", "end");
+
+  useEffect(() => {
+    if (categorias === false) {
+      setQuantidade(5);
+    }
+  }, [categorias]);
 
   const principal = [
     { titulo: "Home", icone: "ri-home-5-line", iconeEscuro: "ri-home-5-fill" },
@@ -75,7 +82,7 @@ export default function Header() {
               <p>{click ? "Categoria" : null}</p>
             </div>
             {categorias &&
-              Categorias.map((categoria, indice) => (
+              Categorias.slice(0, quantidade).map((categoria, indice) => (
                 <div
                   className="categorias-itens"
                   key={indice}
@@ -92,9 +99,26 @@ export default function Header() {
                   <p>{categoria.titulo}</p>
                 </div>
               ))}
+            {quantidade < Categorias.length && categorias && (
+              <div
+                className="mostrar"
+                onClick={() => setQuantidade((prev) => prev + 5)}
+              >
+                <i className="ri-arrow-down-s-fill"></i>
+                <p>Mostrar mais</p>
+              </div>
+            )}
+            {quantidade >= Categorias.length && categorias && (
+              <div className="mostrar" onClick={() => setQuantidade(5)}>
+                <i className="ri-arrow-up-s-fill"></i>
+                <p>Mostrar menos</p>
+              </div>
+            )}
           </div>
 
-          <div className={categorias ? "conta-outros none" : "conta-outros"}>
+          <div
+            className={quantidade > 13 ? "conta-outros none" : "conta-outros"}
+          >
             <div className="minha-conta" ref={minhaContaRef}>
               {minhaConta &&
                 MinhaConta.map((conta, indice) => (
@@ -152,6 +176,35 @@ export default function Header() {
           </div>
         </nav>
       </header>
+      {categorias && (
+        <div className="painel-mobile">
+          <div className="painel-indicador"></div>
+
+          <div className="painel-titulo">
+            <h3>Categorias</h3>
+
+            <button onClick={() => setCategorias(false)}>✕</button>
+          </div>
+
+          <div className="painel-grid">
+            {Categorias.slice(0, quantidade).map((item, indice) => (
+              <div className="painel-item" key={indice}>
+                <i className={item.icone}></i>
+                <p>{item.titulo}</p>
+              </div>
+            ))}
+          </div>
+
+          {quantidade < Categorias.length && (
+            <button
+              className="painel-mostrar"
+              onClick={() => setQuantidade((prev) => prev + 6)}
+            >
+              Mostrar mais
+            </button>
+          )}
+        </div>
+      )}
     </>
   );
 }

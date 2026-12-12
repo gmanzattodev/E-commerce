@@ -4,3 +4,6 @@ body{
     width: 100%;
     background: rgb(0, 0, 20);
 }
+main{
+    display: flex;
+}

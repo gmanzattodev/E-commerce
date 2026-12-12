@@ -1,0 +1,58 @@
+.Topbar{
+    width: calc(100dvw - 10rem);
+    display: flex;
+    height: 3.2rem;
+    align-items: center;
+    background: linear-gradient(135deg, #ffffff12, #ffffff04, #ffffff09);
+    backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid #ffffff35;
+    border-radius: 24px;
+    box-shadow:
+      inset 2px 2px 3px #ffffff50,
+      inset -2px -2px 3px #ffffff30,
+      inset 6px 6px 20px #ffffff09,
+      inset -6px -6px 20px #ffffff10,
+      0 10px 30px #00000025;
+}
+.icon-not{
+    display: flex;
+    align-items: center;
+    padding-left: 2rem;
+    gap: 20px;
+}
+.icon-not > i {
+    font-size: 18px;
+    color: #fff;
+    cursor: pointer;
+}
+.carrinho{
+    position: relative;
+    cursor: pointer;
+}
+.carrinho i{
+    padding: 10px;
+    border: 1px solid #ffffff26;
+    border-radius: 10px;
+    color: #fff;
+}
+.carrinho.ativo span {
+    position: absolute;
+    top: -8px;
+    right: -2px;
+    background-color: rgb(31, 0, 84);
+    color: #fff;
+    font-size: 10px;
+    padding: 5px;
+    height: 10px;
+    width: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+.Topbar hr{
+    height: calc(100% - 2rem);
+    border: none;
+    background-color: #ffffff50;
+    width: 1px;
+}

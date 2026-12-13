@@ -1,0 +1,79 @@
+.Hero{
+    background: linear-gradient(135deg, #ffffff12, #ffffff04, #ffffff09);
+    backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid #ffffff35;
+    border-radius: 24px;
+    box-shadow:
+      inset 2px 2px 3px #ffffff50,
+      inset -2px -2px 3px #ffffff30,
+      inset 6px 6px 20px #ffffff09,
+      inset -6px -6px 20px #ffffff10,
+      0 10px 30px #00000025;
+    transition: 0.5s ease;
+    overflow: hidden;
+    width: calc(100% - 2rem);
+    height: calc(100% - 7rem);
+    margin: 10px 0px;
+    position: relative;
+    padding: 15px;
+}
+.ofertas-hero{
+    height: 60%;
+    padding: 10px;
+    border-radius: 20px;
+    
+}
+.ofertas-hero .card-ofertas{
+    width: 100%;
+    background: url("../images/ofertas/oferta-fone.png") center center no-repeat;
+    background-size: 100% 100%;
+    height: 50%;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+.cards-ofertas-hero{
+    display: flex;
+    height: 90%;
+    width: 100%;
+    margin-top: 10px;
+    gap: 20px;
+}
+.cards-ofertas-hero .pro-hero{
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    height: 50%;
+}
+.cards-ofertas-hero .pro-hero.primeiro{
+    background: url("../images/ofertas/oferta.png") center center no-repeat;
+    background-size: cover;
+}
+.cards-ofertas-hero .pro-hero.segundo{
+    background: url("../images/ofertas/tenis.png") center center no-repeat;
+    background-size: cover;
+}
+.cate-hero{
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    height: 30%;
+    width: 100%;
+    align-items: center;
+}
+.card-cate {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.card-cate img{
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+}
+.card-cate h3{
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}

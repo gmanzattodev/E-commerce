@@ -2,7 +2,7 @@ import { useState } from "react"
 import "../assets/css/Topbar.css";
 import EfeitoMouse from "../assets/components/EfeitoMouse";
 
-export default function TopBar({ setSearch, search, click }) {
+export default function TopBar({ setSearch, search, click, setAbrirCarrinho, abrirCarrinho }) {
     const [mouseMove, setMouseMove] = useState(false)
 
     return (
@@ -11,7 +11,7 @@ export default function TopBar({ setSearch, search, click }) {
                 <EfeitoMouse />
                 <div className="icon-not">
                     <div className="carrinho ativo">
-                        <i className="ri-shopping-cart-2-line"></i>
+                        <i onClick={() => setAbrirCarrinho(prev => !prev)} className={abrirCarrinho ? "ri-shopping-cart-2-line ativo" : "ri-shopping-cart-2-line"}></i>
                         <span className="compras"></span>
                     </div>
                     <i className={mouseMove ? "ri-heart-fill" :"ri-heart-line"} onMouseEnter={() => setMouseMove(true)} onMouseLeave={() => setMouseMove(false)}></i>

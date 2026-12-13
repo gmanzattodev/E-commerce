@@ -2,12 +2,12 @@ import { useState } from "react";
 import "../css/Carrinho.css";
 import EfeitoMouse from "./EfeitoMouse";
 
-export default function CardCarrinho(){
+export default function CardCarrinho({ abrirCarrinho }){
     const [contagem, setContagem] = useState(1)
 
     return (
         <>
-            <article className="cardCarrinho">
+            {abrirCarrinho && <article className="cardCarrinho">
                 <EfeitoMouse />
                 <header className="top-carrinho">
                     <div className="titulo">
@@ -44,7 +44,7 @@ export default function CardCarrinho(){
                     </div>
                     <button>Finalizar compra <i className="ri-arrow-right-line"></i></button>
                 </div>
-            </article>
+            </article>}
         
         </>
     )

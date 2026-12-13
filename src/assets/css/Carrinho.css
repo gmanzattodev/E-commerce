@@ -13,6 +13,8 @@
   width: 17rem;
   height: 50%;
   overflow: hidden;
+  position: absolute;
+  z-index: 100;
 }
 
 .top-carrinho{
@@ -30,6 +32,7 @@
 }
 .card-produtos{
     height: 60%;
+    overflow-y: auto;
 }
 .card-produtos .card{
     display: flex;
@@ -63,4 +66,43 @@
 .info-card .add button:hover{
     background-color: #fff;
     color:#000;
+}
+.subtotal{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.subtotal p{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    color: #fff;
+}
+.subtotal span{
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.total button{
+    width: 100%;
+    padding: 10px;
+    position: relative;
+    bottom: -10px;
+    border-radius: 10px;
+    border: none;
+    color: #fff;
+    background-color: blue;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: center;
+    transition: 0.5s ease;
+}
+.total button:hover{
+    transform: translateY(-4px);
+}
+.total button i{
+    transition: 0.5s;
+}
+.total button:hover i {
+    transform: translateX(4px);
 }

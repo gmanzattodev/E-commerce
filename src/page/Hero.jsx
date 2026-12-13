@@ -9,7 +9,7 @@ import Games from "../assets/images/categoria/games.webp";
 import Moveis from "../assets/images/categoria/moveis.webp";
 import Casas from "../assets/images/categoria/casas-e-apartamentos.webp";
 import Beleza from "../assets/images/categoria/beleza.webp";
-export default function Hero() {
+export default function Hero({ click }) {
   const categorias = [
     {
       id: 1,
@@ -54,7 +54,7 @@ export default function Hero() {
   ];
   return (
     <>
-      <section className="Hero">
+      <section className={click ? "Hero ativo" : "Hero"}>
         <EfeitoMouse />
         <div className="ofertas-hero">
           <div className="card-ofertas"></div>

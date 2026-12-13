@@ -19,7 +19,7 @@ function App() {
         <div className="container">
           <TopBar setSearch={setSearch} search={search} click={click} setAbrirCarrinho={setAbrirCarrinho} abrirCarrinho={abrirCarrinho}/>
           <CardCarrinho abrirCarrinho={abrirCarrinho} />
-          <Hero />
+          <Hero click={click} />
         </div>
       </main>
     </>
